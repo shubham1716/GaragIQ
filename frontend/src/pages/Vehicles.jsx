@@ -327,25 +327,26 @@ function Vehicles() {
       .includes(search.toLowerCase())
   );
 
-  // Handle inputs
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  
+ // Handle normal inputs
+const handleChange = (e) => {
+  const { name, value } = e.target;
 
-    // Brand change - reset model if brand changes
-    if (name === "brand" && value !== formData.brand) {
-      setFormData({
-        ...formData,
-        brand: value,
-        model: "",
-      });
-      return;
-    }
+  setFormData((prev) => ({
+    ...prev,
+    [name]: value,
+  }));
+};
 
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
-  };
+// Handle registration number separately
+const handleRegistrationChange = (e) => {
+  const uppercaseValue = e.target.value.toUpperCase();
+
+  setFormData((prev) => ({
+    ...prev,
+    registration: uppercaseValue,
+  }));
+};
 
   // Open add form
   const openAddForm = () => {
@@ -647,20 +648,30 @@ function Vehicles() {
               </div>
 
               {/* Registration */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Vehicle Registration Number *
-                </label>
+                              
+                               {/* Registration Number */}
+<div>
+  <label className="block text-sm font-medium text-gray-700 mb-1">
+    Registration Number *
+  </label>
 
-                <input
-                  name="registration"
-                  value={formData.registration}
-                  onChange={handleChange}
-                  placeholder="e.g. HR29AB1234"
-                  required
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 uppercase"
-                />
-              </div>
+  <input
+    name="registration"
+    type="text"
+    value={formData.registration}
+    onChange={handleRegistrationChange}
+    placeholder="e.g. HR29AB1234"
+    required
+    autoComplete="off"
+    className="w-full border border-gray-200 rounded-lg px-3 py-2.5 uppercase outline-none focus:ring-2 focus:ring-blue-500"
+  />
+
+  <p className="text-xs text-gray-400 mt-1">
+    Registration number automatically converts to uppercase.
+  </p>
+</div>
+                                  
+                                
 
               {/* Brand and Model Autocomplete */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

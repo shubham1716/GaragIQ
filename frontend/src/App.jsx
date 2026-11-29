@@ -1,3 +1,5 @@
+import Inventory from "./pages/Inventory";
+import JobCards from "./pages/JobCards";
 import Customers from "./pages/Customers";
 import Vehicles from "./pages/Vehicles";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -42,15 +44,9 @@ function App() {
 
            <Route path="/vehicles" element={<Vehicles />} />
 
-          <Route
-            path="/job-cards"
-            element={<PlaceholderPage title="Job Cards" />}
-          />
+           <Route path="job-cards" element={<JobCards />} />
 
-          <Route
-            path="/inventory"
-            element={<PlaceholderPage title="Inventory" />}
-          />
+           <Route path="inventory" element={<Inventory />} />
 
           <Route
             path="/invoices"
