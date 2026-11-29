@@ -1,3 +1,7 @@
+import Settings from "./pages/Settings";
+import Reports from "./pages/Reports";
+import Expenses from "./pages/Expenses";
+import Invoices from "./pages/Invoices";
 import Inventory from "./pages/Inventory";
 import JobCards from "./pages/JobCards";
 import Customers from "./pages/Customers";
@@ -48,25 +52,13 @@ function App() {
 
            <Route path="inventory" element={<Inventory />} />
 
-          <Route
-            path="/invoices"
-            element={<PlaceholderPage title="Invoices" />}
-          />
+           <Route path="/invoices" element={<Invoices />} />
+         
+           <Route path="/expenses" element={<Expenses />} />
 
-          <Route
-            path="/expenses"
-            element={<PlaceholderPage title="Expenses" />}
-          />
-
-          <Route
-            path="/reports"
-            element={<PlaceholderPage title="Reports" />}
-          />
-
-          <Route
-            path="/settings"
-            element={<PlaceholderPage title="Settings" />}
-          />
+           <Route path="/reports" element={<Reports />} />
+          
+           <Route path="/settings" element={<Settings />} />
         </Route>
       </Routes>
     </BrowserRouter>

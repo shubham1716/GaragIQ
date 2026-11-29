@@ -85,20 +85,24 @@ const emptyForm = {
 };
 
 const statusStyle = {
-  Received: "bg-blue-100 text-blue-700",
-  Inspection: "bg-purple-100 text-purple-700",
-  "Waiting for Parts": "bg-orange-100 text-orange-700",
-  "In Progress": "bg-yellow-100 text-yellow-800",
-  Ready: "bg-green-100 text-green-700",
-  Delivered: "bg-gray-100 text-gray-700",
+  Received: "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
+  Inspection:
+    "bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300",
+  "Waiting for Parts":
+    "bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300",
+  "In Progress":
+    "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300",
+  Ready: "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300",
+  Delivered: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
 };
 
 const inputStyle =
-  "w-full border border-gray-200 rounded-lg px-3 py-2.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+  "w-full border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-950 transition-colors";
 
 export default function JobCards() {
-    const location = useLocation();
-    const navigate = useNavigate();
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const [jobs, setJobs] = useState(initialJobs);
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("All");
@@ -106,13 +110,13 @@ export default function JobCards() {
   const [editingJob, setEditingJob] = useState(null);
   const [viewJob, setViewJob] = useState(null);
   const [formData, setFormData] = useState({ ...emptyForm });
+
   useEffect(() => {
     if (location.state?.openCreate) {
       setEditingJob(null);
       setFormData({ ...emptyForm });
       setModalOpen(true);
-  
-      // Signal ko remove kar do taaki refresh par modal dobara na khule
+
       navigate(location.pathname, {
         replace: true,
         state: null,
@@ -166,6 +170,7 @@ export default function JobCards() {
 
   const openEditModal = (job) => {
     setEditingJob(job);
+
     setFormData({
       customer: job.customer,
       phone: job.phone,
@@ -178,6 +183,7 @@ export default function JobCards() {
       parts: job.parts,
       status: job.status,
     });
+
     setModalOpen(true);
   };
 
@@ -247,21 +253,22 @@ export default function JobCards() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
             Job Cards
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             Manage vehicle repairs and workshop services
           </p>
         </div>
 
         <button
           onClick={openAddModal}
-          className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg"
+          className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg transition-colors"
         >
           <Plus size={18} />
           Create Job Card
@@ -300,7 +307,7 @@ export default function JobCards() {
       </div>
 
       {/* Search and Filter */}
-      <div className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col md:flex-row gap-3 md:justify-between">
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 flex flex-col md:flex-row gap-3 md:justify-between transition-colors">
         <div className="relative w-full md:max-w-md">
           <Search
             size={18}
@@ -318,7 +325,7 @@ export default function JobCards() {
         <select
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
-          className="border border-gray-200 rounded-lg px-4 py-2.5 outline-none"
+          className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
         >
           <option value="All">All Statuses</option>
 
@@ -331,10 +338,10 @@ export default function JobCards() {
       </div>
 
       {/* Table */}
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden transition-colors">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-gray-600">
+            <thead className="bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
               <tr>
                 <th className="text-left p-4">Job Card</th>
                 <th className="text-left p-4">Customer / Vehicle</th>
@@ -346,40 +353,47 @@ export default function JobCards() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {filteredJobs.map((job) => (
-                <tr key={job.id} className="hover:bg-gray-50">
+                <tr
+                  key={job.id}
+                  className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                >
                   <td className="p-4">
-                    <p className="font-semibold text-blue-600">
+                    <p className="font-semibold text-blue-600 dark:text-blue-400">
                       {job.jobNo}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                       {job.date}
                     </p>
                   </td>
 
                   <td className="p-4">
-                    <p className="font-medium text-gray-800">
+                    <p className="font-medium text-gray-800 dark:text-white">
                       {job.customer}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                       {job.vehicle} · {job.registration}
                     </p>
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
                       {job.phone}
                     </p>
                   </td>
 
                   <td className="p-4">
-                    <p>{job.service}</p>
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-gray-800 dark:text-gray-200">
+                      {job.service}
+                    </p>
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
                       {job.complaint}
                     </p>
                   </td>
 
-                  <td className="p-4">{job.mechanic}</td>
+                  <td className="p-4 text-gray-700 dark:text-gray-300">
+                    {job.mechanic}
+                  </td>
 
-                  <td className="p-4 font-semibold">
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white">
                     {formatCurrency(
                       Number(job.labour) + Number(job.parts)
                     )}
@@ -391,7 +405,7 @@ export default function JobCards() {
                       onChange={(e) =>
                         updateStatus(job.id, e.target.value)
                       }
-                      className={`rounded-full px-2.5 py-1.5 text-xs font-medium border-0 outline-none ${statusStyle[job.status]}`}
+                      className={`rounded-full px-2.5 py-1.5 text-xs font-medium border-0 outline-none cursor-pointer ${statusStyle[job.status]}`}
                     >
                       {statuses.map((status) => (
                         <option key={status} value={status}>
@@ -406,7 +420,7 @@ export default function JobCards() {
                       <button
                         onClick={() => setViewJob(job)}
                         title="View"
-                        className="p-2 rounded hover:bg-blue-50 text-blue-600"
+                        className="p-2 rounded hover:bg-blue-50 dark:hover:bg-blue-950 text-blue-600 dark:text-blue-400 transition-colors"
                       >
                         <Eye size={16} />
                       </button>
@@ -414,7 +428,7 @@ export default function JobCards() {
                       <button
                         onClick={() => openEditModal(job)}
                         title="Edit"
-                        className="p-2 rounded hover:bg-yellow-50 text-yellow-600"
+                        className="p-2 rounded hover:bg-yellow-50 dark:hover:bg-yellow-950 text-yellow-600 dark:text-yellow-400 transition-colors"
                       >
                         <Pencil size={16} />
                       </button>
@@ -422,7 +436,7 @@ export default function JobCards() {
                       <button
                         onClick={() => deleteJob(job.id)}
                         title="Delete"
-                        className="p-2 rounded hover:bg-red-50 text-red-600"
+                        className="p-2 rounded hover:bg-red-50 dark:hover:bg-red-950 text-red-600 dark:text-red-400 transition-colors"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -433,7 +447,10 @@ export default function JobCards() {
 
               {filteredJobs.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="text-center py-12 text-gray-500">
+                  <td
+                    colSpan={7}
+                    className="text-center py-12 text-gray-500 dark:text-gray-400"
+                  >
                     No job cards found.
                   </td>
                 </tr>
@@ -445,14 +462,18 @@ export default function JobCards() {
 
       {/* Add / Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-5 border-b">
-              <h2 className="text-xl font-semibold">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto transition-colors">
+
+            <div className="flex items-center justify-between p-5 border-b border-gray-200 dark:border-gray-800">
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                 {editingJob ? "Edit Job Card" : "Create Job Card"}
               </h2>
 
-              <button onClick={closeModal} className="p-2 hover:bg-gray-100 rounded-lg">
+              <button
+                onClick={closeModal}
+                className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+              >
                 <X size={20} />
               </button>
             </div>
@@ -500,7 +521,7 @@ export default function JobCards() {
                     onChange={handleChange}
                     placeholder="HR29AB1234"
                     required
-                    className={inputStyle}
+                    className={`${inputStyle} uppercase`}
                   />
                 </FormField>
 
@@ -580,12 +601,13 @@ export default function JobCards() {
                 />
               </FormField>
 
-              <div className="bg-blue-50 p-4 rounded-lg flex justify-between items-center">
-                <span className="font-medium text-gray-700">
+              {/* Estimated Total */}
+              <div className="bg-blue-50 dark:bg-blue-950 border border-blue-100 dark:border-blue-900 p-4 rounded-lg flex justify-between items-center transition-colors">
+                <span className="font-medium text-gray-700 dark:text-gray-300">
                   Estimated Total
                 </span>
 
-                <span className="text-xl font-bold text-blue-700">
+                <span className="text-xl font-bold text-blue-700 dark:text-blue-400">
                   {formatCurrency(
                     Number(formData.labour || 0) +
                     Number(formData.parts || 0)
@@ -593,18 +615,19 @@ export default function JobCards() {
                 </span>
               </div>
 
-              <div className="flex justify-end gap-3">
+              {/* Buttons */}
+              <div className="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-4 py-2.5 border rounded-lg hover:bg-gray-50"
+                  className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
                 >
                   {editingJob ? "Update Job Card" : "Save Job Card"}
                 </button>
@@ -616,13 +639,17 @@ export default function JobCards() {
 
       {/* View Modal */}
       {viewJob && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 transition-colors">
+
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold">Job Card Details</h2>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                Job Card Details
+              </h2>
+
               <button
                 onClick={() => setViewJob(null)}
-                className="p-2 hover:bg-gray-100 rounded-lg"
+                className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
               >
                 <X size={20} />
               </button>
@@ -639,17 +666,19 @@ export default function JobCards() {
               <DetailRow label="Mechanic" value={viewJob.mechanic} />
               <DetailRow label="Labour" value={formatCurrency(viewJob.labour)} />
               <DetailRow label="Parts" value={formatCurrency(viewJob.parts)} />
+
               <DetailRow
                 label="Total"
                 value={formatCurrency(Number(viewJob.labour) + Number(viewJob.parts))}
               />
+
               <DetailRow label="Status" value={viewJob.status} />
               <DetailRow label="Date" value={viewJob.date} />
             </div>
 
             <button
               onClick={() => setViewJob(null)}
-              className="w-full mt-5 bg-gray-100 hover:bg-gray-200 rounded-lg py-2.5"
+              className="w-full mt-5 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg py-2.5 transition-colors"
             >
               Close
             </button>
@@ -663,18 +692,20 @@ export default function JobCards() {
 // Stat Card
 function StatCard({ title, value, icon, color }) {
   const colors = {
-    blue: "bg-blue-50 text-blue-600",
-    orange: "bg-orange-50 text-orange-600",
-    green: "bg-green-50 text-green-600",
-    purple: "bg-purple-50 text-purple-600",
+    blue: "bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400",
+    orange: "bg-orange-50 dark:bg-orange-950 text-orange-600 dark:text-orange-400",
+    green: "bg-green-50 dark:bg-green-950 text-green-600 dark:text-green-400",
+    purple: "bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400",
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-5">
+    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 transition-colors">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-gray-500">{title}</p>
-          <h3 className="text-2xl font-bold text-gray-800 mt-2">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            {title}
+          </p>
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mt-2">
             {value}
           </h3>
         </div>
@@ -691,7 +722,7 @@ function StatCard({ title, value, icon, color }) {
 function FormField({ label, children }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
         {label}
       </label>
       {children}
@@ -702,9 +733,9 @@ function FormField({ label, children }) {
 // Detail Row
 function DetailRow({ label, value }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-gray-100 pb-2">
-      <span className="text-gray-500">{label}</span>
-      <span className="text-gray-800 font-medium text-right break-words">
+    <div className="flex justify-between gap-4 border-b border-gray-100 dark:border-gray-800 pb-2">
+      <span className="text-gray-500 dark:text-gray-400">{label}</span>
+      <span className="text-gray-800 dark:text-gray-200 font-medium text-right break-words">
         {value}
       </span>
     </div>

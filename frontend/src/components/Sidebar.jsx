@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
-
+<NavLink to="/invoices"></NavLink>
 const navItems = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/" },
   { name: "Customers", icon: Users, path: "/customers" },

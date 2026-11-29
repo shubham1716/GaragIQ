@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   CarFront,
@@ -19,142 +20,116 @@ const vehicleData = {
     "Harrier", "Safari", "Curvv", "Sierra", "Hexa",
     "Sumo", "Indica", "Nano", "Zest", "Bolt",
   ],
-
   "Toyota": [
     "Innova Crysta", "Innova Hycross", "Fortuner",
     "Glanza", "Urban Cruiser", "Urban Cruiser Hyryder",
     "Rumion", "Camry", "Hilux", "Land Cruiser",
     "Etios", "Corolla", "Yaris",
   ],
-
   "Maruti Suzuki": [
     "Swift", "Baleno", "Dzire", "Wagon R", "Alto K10",
     "Alto", "Brezza", "Ertiga", "Fronx", "Grand Vitara",
     "Celerio", "Ignis", "Jimny", "S-Presso",
     "XL6", "Eeco", "Ciaz", "Ritz", "S-Cross",
   ],
-
   "Mahindra": [
     "Thar", "Thar Roxx", "Scorpio N", "Scorpio Classic",
     "XUV700", "XUV 3XO", "XUV400", "Bolero",
     "Bolero Neo", "XUV300", "XUV500", "Marazzo",
     "BE 6", "XEV 9e", "KUV100", "TUV300",
   ],
-
   "Hyundai": [
     "Creta", "Venue", "i20", "Grand i10 Nios",
     "Exter", "Verna", "Aura", "Alcazar",
     "Tucson", "Kona", "Santro", "i10",
     "Elantra", "Accent", "Eon",
   ],
-
   "Honda": [
     "City", "Amaze", "Elevate", "Civic",
     "Jazz", "WR-V", "Brio", "Accord",
     "CR-V", "Mobilio",
   ],
-
   "Kia": [
     "Seltos", "Sonet", "Carens", "Carens Clavis",
     "EV6", "EV9", "Carnival", "Syros",
   ],
-
   "MG": [
     "Hector", "Hector Plus", "Astor", "ZS EV",
     "Comet EV", "Gloster", "Cyberster",
   ],
-
   "Renault": [
     "Kwid", "Triber", "Kiger", "Duster",
     "Lodgy", "Captur",
   ],
-
   "Nissan": [
     "Magnite", "Kicks", "Sunny", "Terrano",
     "Micra", "X-Trail",
   ],
-
   "Skoda": [
     "Slavia", "Kushaq", "Superb", "Octavia",
     "Rapid", "Fabia", "Kodiaq", "Laura",
   ],
-
   "Volkswagen": [
     "Virtus", "Taigun", "Tiguan", "Polo",
     "Vento", "Jetta", "Passat",
   ],
-
   "BMW": [
     "3 Series", "5 Series", "7 Series",
     "X1", "X3", "X5", "X7", "i4", "iX",
     "2 Series", "M340i",
   ],
-
   "Mercedes-Benz": [
     "C-Class", "E-Class", "S-Class",
     "A-Class", "GLA", "GLC", "GLE",
     "GLS", "CLA", "EQB", "EQS",
   ],
-
   "Audi": [
     "A3", "A4", "A6", "A8", "Q3",
     "Q5", "Q7", "Q8", "e-tron",
   ],
-
   "Jeep": [
     "Compass", "Meridian", "Wrangler",
     "Grand Cherokee",
   ],
-
   "Volvo": [
     "XC40", "XC60", "XC90", "S60",
     "S90", "C40", "EX30", "EX40",
   ],
-
   "BYD": [
     "Atto 3", "Seal", "Sealion 7",
     "e6", "Sealion",
   ],
-
   "Tesla": [
     "Model 3", "Model S", "Model X",
     "Model Y", "Cybertruck",
   ],
-
   "Citroen": [
     "C3", "C3 Aircross", "C5 Aircross",
     "Basalt", "eC3",
   ],
-
   "Land Rover": [
     "Defender", "Discovery", "Discovery Sport",
     "Range Rover", "Range Rover Sport",
     "Range Rover Evoque", "Range Rover Velar",
   ],
-
   "Isuzu": [
     "D-Max", "V-Cross", "MU-X",
   ],
-
   "Ashok Leyland": [
     "Dost", "Bada Dost", "Partner", "Boss",
   ],
-
   "Force Motors": [
     "Gurkha", "Traveller", "Trax",
   ],
-
   "Fiat": [
     "Punto", "Linea", "Palio", "500",
   ],
-
   "TVS": [
     "Apache RTR 160", "Apache RTR 180",
     "Apache RTR 200", "Apache RR 310",
     "Jupiter", "NTorq", "Radeon",
     "Sport", "XL100", "Ronin", "iQube",
   ],
-
   "Hero": [
     "Splendor Plus", "Splendor Plus XTEC",
     "HF Deluxe", "Passion Plus", "Glamour",
@@ -162,20 +137,12 @@ const vehicleData = {
     "Xpulse 200", "Destini", "Pleasure Plus",
     "Maestro",
   ],
-
-  "Honda": [
-    "City", "Amaze", "Elevate", "Civic",
-    "Jazz", "WR-V", "Brio", "Accord",
-    "CR-V", "Mobilio",
-  ],
-
   "Bajaj": [
     "Pulsar 125", "Pulsar 150", "Pulsar NS160",
     "Pulsar NS200", "Pulsar N250", "Pulsar RS200",
     "Dominar 250", "Dominar 400", "Avenger",
     "Platina", "CT 110", "Chetak",
   ],
-
   "Royal Enfield": [
     "Classic 350", "Bullet 350", "Hunter 350",
     "Meteor 350", "Interceptor 650",
@@ -183,87 +150,71 @@ const vehicleData = {
     "Himalayan 450", "Scram 411", "Super Meteor 650",
     "Shotgun 650", "Bear 650",
   ],
-
   "Yamaha": [
     "R15", "MT-15", "FZ-S", "FZ",
     "Fascino", "Ray ZR", "Aerox 155",
     "R3", "R7", "RX100",
   ],
-
   "Suzuki": [
     "Access 125", "Burgman Street",
     "Avenis", "Gixxer", "Gixxer SF",
     "V-Strom SX", "Hayabusa",
   ],
-
   "KTM": [
     "Duke 125", "Duke 200", "Duke 250",
     "Duke 390", "RC 200", "RC 390",
     "Adventure 390", "Adventure 250",
   ],
-
   "Ather": [
     "450X", "450S", "Rizta",
   ],
-
   "Ola Electric": [
     "S1 Pro", "S1 Air", "S1 X",
   ],
-
   "Aprilia": [
     "SR 125", "SR 160", "RS 457",
     "Tuono 457",
   ],
-
   "Kawasaki": [
     "Ninja 300", "Ninja 400", "Ninja 650",
     "Ninja ZX-10R", "Z650", "Z900",
     "Versys 650",
   ],
-
   "Triumph": [
     "Speed 400", "Scrambler 400X",
     "Street Triple", "Bonneville",
     "Tiger 900", "Trident 660",
   ],
-
   "Harley-Davidson": [
     "X440", "Iron 883", "Street 750",
     "Fat Boy", "Sportster",
   ],
-
   "Lamborghini": [
     "Urus", "Huracan", "Revuelto",
   ],
-
   "Porsche": [
     "911", "Cayenne", "Macan",
     "Panamera", "Taycan",
   ],
-
   "Lexus": [
     "ES", "NX", "RX", "LX",
   ],
-
   "Mini": [
     "Cooper", "Countryman", "Clubman",
   ],
-
   "Datsun": [
     "Redi-GO", "GO", "GO+",
   ],
-
   "Mitsubishi": [
     "Pajero", "Lancer", "Outlander",
   ],
-
   "Chevrolet": [
     "Beat", "Spark", "Cruze",
     "Sail", "Tavera", "Enjoy",
   ],
 };
 
-// Brands list automatically created from vehicleData
+// Brands list
 const vehicleBrands = Object.keys(vehicleData).sort();
 
 // Demo vehicles
@@ -317,51 +268,47 @@ function Vehicles() {
   const [editingVehicle, setEditingVehicle] = useState(null);
   const [formData, setFormData] = useState(emptyForm);
 
-  // Models based on selected brand
   const availableModels = vehicleData[formData.brand] || [];
 
-  // Search vehicles
   const filteredVehicles = vehicles.filter((vehicle) =>
     `${vehicle.customer} ${vehicle.registration} ${vehicle.brand} ${vehicle.model}`
       .toLowerCase()
       .includes(search.toLowerCase())
   );
 
-  
- // Handle normal inputs
-const handleChange = (e) => {
-  const { name, value } = e.target;
+  // Normal inputs
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
-  setFormData((prev) => ({
-    ...prev,
-    [name]: value,
-  }));
-};
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
-// Handle registration number separately
-const handleRegistrationChange = (e) => {
-  const uppercaseValue = e.target.value.toUpperCase();
+  // Registration uppercase
+  const handleRegistrationChange = (e) => {
+    const uppercaseValue = e.target.value.toUpperCase();
 
-  setFormData((prev) => ({
-    ...prev,
-    registration: uppercaseValue,
-  }));
-};
+    setFormData((prev) => ({
+      ...prev,
+      registration: uppercaseValue,
+    }));
+  };
 
-  // Open add form
+  // Open Add Form
   const openAddForm = () => {
     setEditingVehicle(null);
     setFormData(emptyForm);
     setShowForm(true);
   };
 
-  // Add or update vehicle
+  // Submit
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const registration = formData.registration.trim().toUpperCase();
 
-    // Duplicate registration check
     const duplicate = vehicles.some(
       (vehicle) =>
         vehicle.registration.toLowerCase() === registration.toLowerCase() &&
@@ -396,7 +343,7 @@ const handleRegistrationChange = (e) => {
     closeForm();
   };
 
-  // Edit vehicle
+  // Edit
   const handleEdit = (vehicle) => {
     setEditingVehicle(vehicle);
 
@@ -413,34 +360,44 @@ const handleRegistrationChange = (e) => {
     setShowForm(true);
   };
 
-  // Delete vehicle
+  // Delete
   const handleDelete = (id) => {
     if (window.confirm("Are you sure you want to delete this vehicle?")) {
       setVehicles(vehicles.filter((vehicle) => vehicle.id !== id));
     }
   };
 
-  // Close form
+  // Close Form
   const closeForm = () => {
     setShowForm(false);
     setEditingVehicle(null);
     setFormData(emptyForm);
   };
 
+  // Common input classes
+  const inputClass =
+    "w-full border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-blue-500 transition-colors";
+
+  const labelClass =
+    "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1";
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Vehicles</h1>
-          <p className="text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            Vehicles
+          </h1>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">
             Manage customer vehicles in your garage.
           </p>
         </div>
 
         <button
           onClick={openAddForm}
-          className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-medium"
+          className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-medium transition-colors"
         >
           <Plus size={18} />
           Add Vehicle
@@ -449,30 +406,34 @@ const handleRegistrationChange = (e) => {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-white border border-gray-200 rounded-xl p-5">
+        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 transition-colors">
           <div className="flex items-center gap-3">
-            <div className="bg-blue-100 text-blue-600 p-3 rounded-xl">
+            <div className="bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 p-3 rounded-xl">
               <CarFront size={22} />
             </div>
 
             <div>
-              <p className="text-sm text-gray-500">Total Vehicles</p>
-              <h2 className="text-2xl font-bold text-gray-900">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Total Vehicles
+              </p>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                 {vehicles.length}
               </h2>
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-xl p-5">
+        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 transition-colors">
           <div className="flex items-center gap-3">
-            <div className="bg-green-100 text-green-600 p-3 rounded-xl">
+            <div className="bg-green-100 dark:bg-green-950 text-green-600 dark:text-green-400 p-3 rounded-xl">
               <User size={22} />
             </div>
 
             <div>
-              <p className="text-sm text-gray-500">Customers with Vehicles</p>
-              <h2 className="text-2xl font-bold text-gray-900">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Customers with Vehicles
+              </p>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                 {new Set(vehicles.map((vehicle) => vehicle.customer)).size}
               </h2>
             </div>
@@ -481,7 +442,7 @@ const handleRegistrationChange = (e) => {
       </div>
 
       {/* Search */}
-      <div className="bg-white border border-gray-200 rounded-xl p-4">
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 transition-colors">
         <div className="relative">
           <Search
             size={18}
@@ -493,23 +454,25 @@ const handleRegistrationChange = (e) => {
             placeholder="Search registration, customer, brand or model..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+            className={`${inputClass} pl-10`}
           />
         </div>
       </div>
 
       {/* Vehicles Table */}
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-        <div className="p-5 border-b border-gray-100">
-          <h2 className="font-semibold text-gray-900">Vehicle List</h2>
-          <p className="text-sm text-gray-500 mt-1">
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden transition-colors">
+        <div className="p-5 border-b border-gray-100 dark:border-gray-800">
+          <h2 className="font-semibold text-gray-900 dark:text-white">
+            Vehicle List
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             {filteredVehicles.length} vehicles found
           </p>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="bg-gray-50 text-gray-500 text-xs uppercase">
+            <thead className="bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-xs uppercase">
               <tr>
                 <th className="px-5 py-4">Vehicle</th>
                 <th className="px-5 py-4">Registration</th>
@@ -521,39 +484,42 @@ const handleRegistrationChange = (e) => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {filteredVehicles.map((vehicle) => (
-                <tr key={vehicle.id} className="hover:bg-gray-50">
+                <tr
+                  key={vehicle.id}
+                  className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                >
                   <td className="px-5 py-4">
-                    <div className="font-medium text-gray-900">
+                    <div className="font-medium text-gray-900 dark:text-white">
                       {vehicle.brand}
                     </div>
-                    <div className="text-sm text-gray-500">
+                    <div className="text-sm text-gray-500 dark:text-gray-400">
                       {vehicle.model}
                     </div>
                   </td>
 
                   <td className="px-5 py-4">
-                    <span className="bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-md text-sm font-semibold text-gray-800">
+                    <span className="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-md text-sm font-semibold text-gray-800 dark:text-gray-200">
                       {vehicle.registration}
                     </span>
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-gray-700">
+                  <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-300">
                     {vehicle.customer}
                   </td>
 
                   <td className="px-5 py-4">
-                    <span className="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full text-xs font-medium">
+                    <span className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-full text-xs font-medium">
                       {vehicle.type}
                     </span>
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-gray-600">
+                  <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">
                     {vehicle.fuel}
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-gray-600">
+                  <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">
                     {vehicle.year}
                   </td>
 
@@ -561,7 +527,7 @@ const handleRegistrationChange = (e) => {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleEdit(vehicle)}
-                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg"
+                        className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950 rounded-lg transition-colors"
                         title="Edit vehicle"
                       >
                         <Pencil size={17} />
@@ -569,7 +535,7 @@ const handleRegistrationChange = (e) => {
 
                       <button
                         onClick={() => handleDelete(vehicle.id)}
-                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
+                        className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950 rounded-lg transition-colors"
                         title="Delete vehicle"
                       >
                         <Trash2 size={17} />
@@ -584,10 +550,12 @@ const handleRegistrationChange = (e) => {
                   <td colSpan="7" className="text-center py-12">
                     <CarFront
                       size={40}
-                      className="mx-auto text-gray-300 mb-3"
+                      className="mx-auto text-gray-300 dark:text-gray-600 mb-3"
                     />
-                    <p className="text-gray-500">No vehicles found.</p>
-                    <p className="text-sm text-gray-400 mt-1">
+                    <p className="text-gray-500 dark:text-gray-400">
+                      No vehicles found.
+                    </p>
+                    <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
                       Try a different search or add a new vehicle.
                     </p>
                   </td>
@@ -600,23 +568,24 @@ const handleRegistrationChange = (e) => {
 
       {/* Add/Edit Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-2xl rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 w-full max-w-2xl rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto transition-colors">
+
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-5 border-b border-gray-100">
+            <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">
               <div>
-                <h2 className="text-xl font-bold text-gray-900">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white">
                   {editingVehicle ? "Edit Vehicle" : "Add New Vehicle"}
                 </h2>
 
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                   Enter the vehicle details below.
                 </p>
               </div>
 
               <button
                 onClick={closeForm}
-                className="p-2 hover:bg-gray-100 rounded-lg"
+                className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
               >
                 <X size={20} />
               </button>
@@ -624,18 +593,17 @@ const handleRegistrationChange = (e) => {
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="p-5 space-y-4">
+
               {/* Customer */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Customer *
-                </label>
+                <label className={labelClass}>Customer *</label>
 
                 <select
                   name="customer"
                   value={formData.customer}
                   onChange={handleChange}
                   required
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                  className={inputClass}
                 >
                   <option value="">Select Customer</option>
 
@@ -647,39 +615,32 @@ const handleRegistrationChange = (e) => {
                 </select>
               </div>
 
-              {/* Registration */}
-                              
-                               {/* Registration Number */}
-<div>
-  <label className="block text-sm font-medium text-gray-700 mb-1">
-    Registration Number *
-  </label>
+              {/* Registration Number */}
+              <div>
+                <label className={labelClass}>Registration Number *</label>
 
-  <input
-    name="registration"
-    type="text"
-    value={formData.registration}
-    onChange={handleRegistrationChange}
-    placeholder="e.g. HR29AB1234"
-    required
-    autoComplete="off"
-    className="w-full border border-gray-200 rounded-lg px-3 py-2.5 uppercase outline-none focus:ring-2 focus:ring-blue-500"
-  />
+                <input
+                  name="registration"
+                  type="text"
+                  value={formData.registration}
+                  onChange={handleRegistrationChange}
+                  placeholder="e.g. HR29AB1234"
+                  required
+                  autoComplete="off"
+                  className={`${inputClass} uppercase`}
+                />
 
-  <p className="text-xs text-gray-400 mt-1">
-    Registration number automatically converts to uppercase.
-  </p>
-</div>
-                                  
-                                
+                <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                  Registration number automatically converts to uppercase.
+                </p>
+              </div>
 
-              {/* Brand and Model Autocomplete */}
+              {/* Brand and Model */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
                 {/* Brand */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Brand *
-                  </label>
+                  <label className={labelClass}>Brand *</label>
 
                   <input
                     name="brand"
@@ -689,7 +650,7 @@ const handleRegistrationChange = (e) => {
                     placeholder="Type or select brand..."
                     required
                     autoComplete="off"
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                    className={inputClass}
                   />
 
                   <datalist id="vehicle-brands">
@@ -701,9 +662,7 @@ const handleRegistrationChange = (e) => {
 
                 {/* Model */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Model *
-                  </label>
+                  <label className={labelClass}>Model *</label>
 
                   <input
                     name="model"
@@ -717,7 +676,7 @@ const handleRegistrationChange = (e) => {
                     }
                     required
                     autoComplete="off"
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                    className={inputClass}
                   />
 
                   <datalist id="vehicle-models">
@@ -727,7 +686,7 @@ const handleRegistrationChange = (e) => {
                   </datalist>
 
                   {formData.brand && availableModels.length > 0 && (
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
                       {availableModels.length} models available for {formData.brand}
                     </p>
                   )}
@@ -737,15 +696,13 @@ const handleRegistrationChange = (e) => {
               {/* Vehicle Type and Fuel */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Vehicle Type *
-                  </label>
+                  <label className={labelClass}>Vehicle Type *</label>
 
                   <select
                     name="type"
                     value={formData.type}
                     onChange={handleChange}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                    className={inputClass}
                   >
                     <option value="Car">Car</option>
                     <option value="Bike">Bike</option>
@@ -756,15 +713,13 @@ const handleRegistrationChange = (e) => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Fuel Type *
-                  </label>
+                  <label className={labelClass}>Fuel Type *</label>
 
                   <select
                     name="fuel"
                     value={formData.fuel}
                     onChange={handleChange}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                    className={inputClass}
                   >
                     <option value="Petrol">Petrol</option>
                     <option value="Diesel">Diesel</option>
@@ -778,9 +733,7 @@ const handleRegistrationChange = (e) => {
 
               {/* Manufacturing Year */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Manufacturing Year *
-                </label>
+                <label className={labelClass}>Manufacturing Year *</label>
 
                 <input
                   name="year"
@@ -791,23 +744,23 @@ const handleRegistrationChange = (e) => {
                   onChange={handleChange}
                   placeholder="e.g. 2023"
                   required
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                  className={inputClass}
                 />
               </div>
 
               {/* Buttons */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
+              <div className="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="px-4 py-2.5 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+                  className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
                 >
                   {editingVehicle ? "Update Vehicle" : "Save Vehicle"}
                 </button>
